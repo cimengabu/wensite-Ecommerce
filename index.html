@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LetsShop - Belanja Online Mudah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-shopping-bag"></i>
+                    <h1>LetsShop</h1>
+                </div>
+                <div class="user-actions">
+                    <button id="search-toggle" class="icon-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div class="search-box" id="search-box">
+                        <input type="text" placeholder="Cari produk...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" data-page="home">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item" data-page="favorite">
+            <i class="fas fa-heart"></i>
+            <span>Favorite</span>
+        </a>
+        <a href="#" class="nav-item" data-page="promo">
+            <i class="fas fa-tag"></i>
+            <span>Promo</span>
+        </a>
+        <a href="#" class="nav-item" data-page="cart">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Keranjang</span>
+            <span id="cart-count" class="badge">0</span>
+        </a>
+        <a href="#" class="nav-item" data-page="history">
+            <i class="fas fa-history"></i>
+            <span>Riwayat</span>
+        </a>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="welcome-banner">
+                <div class="banner-content">
+                    <h2>Selamat Datang di LetsShop!</h2>
+                    <p>Temukan produk terbaik dengan harga spesial</p>
+                    <div class="banner-stats">
+                        <div class="stat">
+                            <i class="fas fa-box"></i>
+                            <span>1000+ Produk</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-truck"></i>
+                            <span>Gratis Ongkir</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Garansi</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="banner-image">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+            </div>
+            
+            <!-- Flash Sale -->
+            <div class="flash-sale">
+                <div class="flash-sale-header">
+                    <div class="flash-sale-title">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Flash Sale</h3>
+                        <span class="badge hot">HOT</span>
+                    </div>
+                    <div class="flash-sale-timer">
+                        <div class="timer-label">Berakhir dalam:</div>
+                        <div class="timer">
+                            <div class="timer-box">02</div>
+                            <span>:</span>
+                            <div class="timer-box">45</div>
+                            <span>:</span>
+                            <div class="timer-box">18</div>
+                        </div>
+                    </div>
+                    <a href="#" class="see-all">Lihat Semua <i class="fas fa-chevron-right"></i></a>
+                </div>
+                <div class="product-grid" id="flash-sale-grid">
+                    <!-- Produk flash sale akan diisi oleh JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Kategori -->
+            <div class="categories">
+                <div class="section-header">
+                    <h3>Kategori Populer</h3>
+                </div>
+                <div class="category-grid">
+                    <div class="category-card" data-category="electronics">
+                        <div class="category-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <span>Elektronik</span>
+                    </div>
+                    <div class="category-card" data-category="fashion">
+                        <div class="category-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <span>Fashion</span>
+                    </div>
+                    <div class="category-card" data-category="home">
+                        <div class="category-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <span>Rumah Tangga</span>
+                    </div>
+                    <div class="category-card" data-category="beauty">
+                        <div class="category-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <span>Kecantikan</span>
+                    </div>
+                    <div class="category-card" data-category="sports">
+                        <div class="category-icon">
+                            <i class="fas fa-basketball-ball"></i>
+                        </div>
+                        <span>Olahraga</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produk Terbaru -->
+            <div class="products">
+                <div class="section-header">
+                    <h3>Produk Terbaru</h3>
+                    <a href="#" class="see-all">Lihat Semua <i class="fas fa-chevron-right"></i></a>
+                </div>
+                <div class="product-grid" id="product-grid">
+                    <!-- Produk akan diisi oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Favorite Page -->
+        <section id="favorite" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-heart"></i> Produk Favorit</h2>
+            </div>
+            <div class="products">
+                <div class="product-grid" id="favorite-grid">
+                    <!-- Produk favorit akan diisi oleh JavaScript -->
+                </div>
+                <div id="empty-favorite" class="empty-state">
+                    <i class="far fa-heart"></i>
+                    <h3>Belum ada produk favorit</h3>
+                    <p>Tambahkan produk ke favorit dengan menekan ikon hati</p>
+                    <a href="#home" class="btn-primary">Mulai Belanja</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Promo Page -->
+        <section id="promo" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-tag"></i> Promo Spesial</h2>
+            </div>
+            <div class="promo-banners">
+                <div class="promo-banner premium">
+                    <div class="promo-content">
+                        <h3>DISKON 50%</h3>
+                        <p>Untuk semua produk elektronik</p>
+                        <span class="promo-code">Kode: ELECTRO50</span>
+                    </div>
+                    <div class="promo-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                </div>
+                <div class="promo-banner secondary">
+                    <div class="promo-content">
+                        <h3>GRATIS ONGKIR</h3>
+                        <p>Minimal pembelian Rp 200.000</p>
+                        <span class="promo-code">Kode: GRATISONGKIR</span>
+                    </div>
+                    <div class="promo-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                </div>
+                <div class="promo-banner accent">
+                    <div class="promo-content">
+                        <h3>CASHBACK 10%</h3>
+                        <p>Untuk pembayaran via DANA</p>
+                        <span class="promo-code">Kode: DANA10</span>
+                    </div>
+                    <div class="promo-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="products">
+                <div class="section-header">
+                    <h3>Produk dengan Promo</h3>
+                </div>
+                <div class="product-grid" id="promo-grid">
+                    <!-- Produk promo akan diisi oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Page -->
+        <section id="cart" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-shopping-cart"></i> Keranjang Belanja</h2>
+            </div>
+            <div class="cart-container">
+                <div class="cart-items" id="cart-items">
+                    <!-- Item keranjang akan diisi oleh JavaScript -->
+                </div>
+                <div id="empty-cart" class="empty-state">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Keranjang belanja kosong</h3>
+                    <p>Tambahkan produk ke keranjang untuk mulai berbelanja</p>
+                    <a href="#home" class="btn-primary">Mulai Belanja</a>
+                </div>
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">Rp 0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Ongkos Kirim:</span>
+                        <span id="shipping">Rp 10.000</span>
+                    </div>
+                    <div class="summary-row discount">
+                        <span>Diskon:</span>
+                        <span id="discount">- Rp 0</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">Rp 0</span>
+                    </div>
+                    <button id="checkout-btn" class="checkout-btn">
+                        <i class="fas fa-credit-card"></i> Checkout
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Page -->
+        <section id="history" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-history"></i> Riwayat Belanja</h2>
+                <button id="clear-history" class="text-btn">Hapus Riwayat</button>
+            </div>
+            <div class="history-container" id="history-container">
+                <!-- Riwayat belanja akan diisi oleh JavaScript -->
+            </div>
+            <div id="empty-history" class="empty-state">
+                <i class="fas fa-history"></i>
+                <h3>Belum ada riwayat belanja</h3>
+                <p>Belanja sekarang dan lihat riwayat pembelian Anda di sini</p>
+                <a href="#home" class="btn-primary">Mulai Belanja</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <div class="notification-content">
+            <i id="notification-icon" class="fas fa-check-circle"></i>
+            <span id="notification-text"></span>
+        </div>
+    </div>
+
+    <!-- Modal Checkout -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-credit-card"></i> Checkout</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="order-summary">
+                    <h3>Ringkasan Pesanan</h3>
+                    <div id="order-items"></div>
+                    <div class="order-total">
+                        <span>Total Pembayaran:</span>
+                        <span id="order-total">Rp 0</span>
+                    </div>
+                </div>
+                <div class="payment-methods">
+                    <h3>Metode Pembayaran</h3>
+                    <div class="payment-option selected" data-method="qris">
+                        <input type="radio" id="qris" name="payment" value="qris" checked>
+                        <div class="payment-icon">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <div class="payment-details">
+                            <div class="payment-name">QRIS</div>
+                            <div class="payment-desc">Bayar dengan scan QR code</div>
+                        </div>
+                    </div>
+                    <div class="payment-option" data-method="dana">
+                        <input type="radio" id="dana" name="payment" value="dana">
+                        <div class="payment-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="payment-details">
+                            <div class="payment-name">DANA</div>
+                            <div class="payment-desc">Dompet digital DANA</div>
+                        </div>
+                    </div>
+                    <div class="payment-option" data-method="cod">
+                        <input type="radio" id="cod" name="payment" value="cod">
+                        <div class="payment-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="payment-details">
+                            <div class="payment-name">COD</div>
+                            <div class="payment-desc">Bayar di tempat</div>
+                        </div>
+                    </div>
+                    <div class="payment-option" data-method="bank">
+                        <input type="radio" id="bank" name="payment" value="bank">
+                        <div class="payment-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div class="payment-details">
+                            <div class="payment-name">Transfer Bank</div>
+                            <div class="payment-desc">Transfer antar bank</div>
+                        </div>
+                    </div>
+                </div>
+                <button id="confirm-payment" class="confirm-btn">
+                    <i class="fas fa-lock"></i> Konfirmasi Pembayaran
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Rating -->
+    <div id="rating-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-star"></i> Beri Rating Produk</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="product-rating-header">
+                    <img id="rating-product-img" src="" alt="">
+                    <div>
+                        <h3 id="rating-product-name"></h3>
+                        <p id="rating-product-price"></p>
+                    </div>
+                </div>
+                <div class="rating-section">
+                    <h4>Beri rating:</h4>
+                    <div class="stars-rating">
+                        <i class="far fa-star" data-rating="1"></i>
+                        <i class="far fa-star" data-rating="2"></i>
+                        <i class="far fa-star" data-rating="3"></i>
+                        <i class="far fa-star" data-rating="4"></i>
+                        <i class="far fa-star" data-rating="5"></i>
+                    </div>
+                    <div class="rating-text" id="rating-text">Klik bintang untuk memberi rating</div>
+                </div>
+                <div class="review-section">
+                    <h4>Ulasan Anda:</h4>
+                    <textarea id="rating-comment" placeholder="Bagaimana pengalaman Anda dengan produk ini?"></textarea>
+                </div>
+                <button id="submit-rating" class="submit-rating-btn">
+                    <i class="fas fa-paper-plane"></i> Kirim Rating
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Receipt -->
+    <div id="receipt-modal" class="modal">
+        <div class="modal-content receipt">
+            <div class="modal-header">
+                <h2><i class="fas fa-receipt"></i> Nota Pembelian</h2>
+                <div class="modal-actions">
+                    <button id="print-receipt" class="icon-btn" title="Print">
+                        <i class="fas fa-print"></i>
+                    </button>
+                    <button id="download-receipt" class="icon-btn" title="Download">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    <span class="close">&times;</span>
+                </div>
+            </div>
+            <div class="modal-body" id="receipt-content">
+                <!-- Konten nota akan diisi oleh JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Payment Proof (Modified - tanpa upload gambar) -->
+    <div id="payment-proof-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-check-circle"></i> Pembayaran Berhasil</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="payment-info" class="payment-info-success">
+                    <!-- Informasi pembayaran akan diisi oleh JavaScript -->
+                </div>
+                <div class="success-message">
+                    <i class="fas fa-check-circle success-icon"></i>
+                    <h3>Pembayaran Berhasil Diproses!</h3>
+                    <p>Pesanan Anda akan segera dikirim. Terima kasih telah berbelanja di LetsShop.</p>
+                </div>
+                <div class="proof-actions">
+                    <button id="save-proof" class="save-btn">
+                        <i class="fas fa-save"></i> Simpan Bukti
+                    </button>
+                    <button id="share-proof" class="share-btn">
+                        <i class="fas fa-share-alt"></i> Bagikan
+                    </button>
+                    <button id="print-proof" class="print-btn">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
